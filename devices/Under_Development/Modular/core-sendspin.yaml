@@ -135,45 +135,6 @@ number:
 
 
 sensor:
-  # Hardware pack provides the ADC that publishes into this template
-  - platform: template
-    id: battery_percentage
-    name: "Battery Percentage"
-    update_interval: never
-    unit_of_measurement: "%"
-    accuracy_decimals: 0
-    icon: mdi:battery-medium
-    filters:
-      - calibrate_linear:
-          method: exact
-          datapoints:
-            - 2.80 -> 0.0
-            - 3.10 -> 10.0
-            - 3.30 -> 20.0
-            - 3.45 -> 30.0
-            - 3.60 -> 40.0
-            - 3.70 -> 50.0
-            - 3.75 -> 60.0
-            - 3.80 -> 70.0
-            - 3.90 -> 80.0
-            - 4.00 -> 90.0
-            - 4.20 -> 100.0
-      - lambda: |-
-          if (x > 100) return 100;
-          if (x < 0) return 0;
-          return x;
-    on_value:
-      then:
-        - lambda: |-
-            int current = (int) x;
-            if (current == id(last_battery_percent)) return;
-            id(last_battery_percent) = current;
-        - if:
-            condition:
-              switch.is_on: show_battery_status
-            then:
-              - component.update: main_display
-
   - platform: homeassistant
     id: ha_weather_temperature
     entity_id: ${weather_entity}
@@ -279,30 +240,6 @@ binary_sensor:
     device_class: sound
     lambda: |-
       return id(timer_ringing).state;
-
-  - platform: template
-    id: swipe_left
-    name: "Swipe Left"
-    device_class: moving
-    entity_category: diagnostic
-
-  - platform: template
-    id: swipe_right
-    name: "Swipe Right"
-    device_class: moving
-    entity_category: diagnostic
-    
-  - platform: template
-    id: swipe_up
-    name: "Swipe Up"
-    device_class: moving
-    entity_category: diagnostic
-    
-  - platform: template
-    id: swipe_down
-    name: "Swipe Down"
-    device_class: moving
-    entity_category: diagnostic
     
   - platform: homeassistant
     id: ha_sensor1
@@ -1245,18 +1182,6 @@ switch:
     restore_mode: RESTORE_DEFAULT_ON
 
   - platform: template
-    id: show_battery_status
-    name: Show Battery Status
-    icon: "mdi:card-text-outline"
-    entity_category: config
-    optimistic: true
-    restore_mode: RESTORE_DEFAULT_ON
-    on_turn_on:
-      - component.update: main_display
-    on_turn_off:
-      - component.update: main_display
-
-  - platform: template
     id: clock_enabled
     name: "Clock Screensaver"
     icon: "mdi:clock-outline"
@@ -1338,13 +1263,6 @@ switch:
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
 
-  - platform: template
-    id: swipe_local
-    name: "Handle swipes on device"
-    icon: "mdi:gesture-swipe"
-    entity_category: config
-    optimistic: true
-    restore_mode: RESTORE_DEFAULT_ON
 
 select:
   - platform: template
@@ -1585,11 +1503,6 @@ text_sensor:
           s += "...";
         }
 
-  - platform: template
-    id: voice_assistant_phase_sensor
-    name: "Voice Assistant Phase ID"
-    update_interval: never
-
   - platform: homeassistant
     id: ha_weather_temperature_unit
     entity_id: ${weather_entity}
@@ -1608,61 +1521,6 @@ text_sensor:
     attribute: pressure_unit
     internal: true
 
-text:
-  - platform: template
-    id: room_1_label
-    name: Room 1 Label
-    icon: "mdi:label-outline"
-    entity_category: config
-    optimistic: true
-    restore_value: true
-    initial_value: ${sensor1_label}
-    max_length: 32
-    mode: text
-
-  - platform: template
-    id: room_2_label
-    name: Room 2 Label
-    icon: "mdi:label-outline"
-    entity_category: config
-    optimistic: true
-    restore_value: true
-    initial_value: ${sensor2_label}
-    max_length: 32
-    mode: text
-
-  - platform: template
-    id: room_3_label
-    name: Room 3 Label
-    icon: "mdi:label-outline"
-    entity_category: config
-    optimistic: true
-    restore_value: true
-    initial_value: ${sensor3_label}
-    max_length: 32
-    mode: text
-
-  - platform: template
-    id: room_4_label
-    name: Room 4 Label
-    icon: "mdi:label-outline"
-    entity_category: config
-    optimistic: true
-    restore_value: true
-    initial_value: ${sensor4_label}
-    max_length: 32
-    mode: text
-
-  - platform: template
-    id: room_5_label
-    name: Room 5 Label
-    icon: "mdi:label-outline"
-    entity_category: config
-    optimistic: true
-    restore_value: true
-    initial_value: ${sensor5_label}
-    max_length: 32
-    mode: text
 
 color:
   - id: idle_color
