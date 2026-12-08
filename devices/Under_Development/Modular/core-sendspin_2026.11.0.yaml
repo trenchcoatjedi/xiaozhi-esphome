@@ -98,7 +98,7 @@ api:
               if (!id(boot_sound_played)) {
                 id(boot_sound_played) = true;
                 if (id(startup_sound_switch).state) {
-                  id(play_sound)->execute(true, const_cast<audio::AudioFile *>(id(ready_sound)));
+                  id(play_sound)->execute(true, "${startup_sound_file}");
                 }
               }
           - script.execute: reset_screensaver
